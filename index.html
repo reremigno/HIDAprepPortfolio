@@ -48,6 +48,7 @@ nav.princ button{background:none;border:0;border-bottom:3px solid transparent;co
 body:has(dialog[open]){overflow:hidden}#fen{width:min(94vw,520px);max-width:none;max-height:min(92dvh,760px);padding:1.3rem 1.3rem 0;background:var(--papier);overflow:auto}#fen.sauve{padding-bottom:1.2rem}#fen section{margin:1.2rem 0 0}.fermer{position:absolute;right:.4rem;top:.3rem;width:46px;height:46px;border:0;background:none;font-size:1.9rem;line-height:1;cursor:pointer;color:var(--foret)}
 .av{display:flex;gap:4px;margin:.3rem 2.6rem 1rem 0}.av i{flex:1;height:5px;background:var(--trait)}.av i.on{background:var(--foret)}.vue{background:#fff;border:1px solid var(--trait);padding:1rem;margin:.9rem 0;display:flex;flex-direction:column;gap:.6rem;align-items:center;justify-content:center;min-height:150px;font-size:.92rem}.vue p{margin:0}.vue .cit{font-size:1.2rem}.vue .b{cursor:default}.vue .m{margin:0;width:100%;min-height:0;padding:1rem}.vue .tete.m .nx{margin:0 0 .4rem}.vue .scene.m{gap:.2rem}.vue .mur.m{padding:0}.vue .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:0 .6rem;padding:0 .8rem .8rem;margin:0;overflow:visible}.vue .acc{min-width:0}.vue .acc:before{height:14px}.vue .cadre{height:84px;border-width:4px;font-size:.78rem}.vue .cadre.vide{border-width:2px;padding:.2rem}.vue .acc b{font-size:.78rem}.vue .cartel{box-shadow:none}.fic{font-size:.88rem;border-bottom:2px solid var(--or)}.cc{width:21px;height:21px;flex:none;background:var(--foret);border-radius:3px;display:grid;place-items:center}.cc:before{content:"";width:10px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
 #tg:focus{outline:0}.pied{position:sticky;bottom:0;background:var(--papier);display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;padding:.8rem 0 1rem;border-top:1.5px solid var(--trait);margin-top:1rem}.pied .b{padding:.45rem .3rem;min-height:46px}.som{margin:.8rem 0 1.2rem;padding:0;list-style:none;counter-reset:g}.som li{counter-increment:g;border-bottom:1px solid var(--trait)}.som button{width:100%;text-align:left;background:none;border:0;min-height:48px;padding:.5rem 0;cursor:pointer;font-weight:700;display:flex;gap:.8rem;align-items:baseline}.som button:before{content:counter(g);font-family:Fraunces,serif;color:var(--orf);font-size:1.2rem;min-width:1rem}
+.puces{display:grid;gap:.45rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));margin:.6rem 0 .2rem}.puces .b{justify-content:flex-start;text-align:left;font-weight:400;background:#fff;line-height:1.3;padding:.45rem .7rem}.puces [aria-pressed=true]{background:var(--foret);color:#fff}
 /* la cimaise : mur d'accrochage */
 .mur{background:var(--foret);color:#fff;margin:0 calc(50% - 50vw);padding:1.6rem 0 1.8rem}
 .mur .in{max-width:1080px;margin:auto;padding:0 1rem}.mur a{color:inherit}
@@ -112,10 +113,9 @@ const REGLAGES = {
    Chaque tâche : [vérification, texte, lien]. Une vérification qui commence par « x » est une case à cocher par l'élève. */
 const PLANNING = [
   { nom: "Avant la rentrée de janvier", fin: "2027-01-03", but: "Poser les bases du portfolio « Nature ? »", taches: [
-    ["probN", "Noter ma problématique", "#/p/nature/prob"], ["e1", "Choisir une œuvre : Préhistoire", "#/p/nature/ajout/e1"], ["e2", "Choisir une œuvre : Antiquité et Moyen Âge", "#/p/nature/ajout/e2"], ["e3", "Choisir une œuvre : Renaissance et XVIIe siècle", "#/p/nature/ajout/e3"],
-    ["x-s5", "Noter mes impressions sur le spectacle de Robyn Orlin, si je l'ai vu", "#/bilan"]] },
+    ["probN", "Noter ma problématique", "#/p/nature/prob"], ["e1", "Choisir une œuvre : Préhistoire", "#/p/nature/ajout/e1"], ["e2", "Choisir une œuvre : Antiquité et Moyen Âge", "#/p/nature/ajout/e2"], ["x-s5", "Noter mes impressions sur le spectacle de Robyn Orlin, si je l'ai vu", "#/bilan"]] },
   { nom: "Avant les vacances d'hiver", fin: "2027-02-12", but: "Avancer « Nature ? » sans perdre de vue les autres sujets", taches: [
-    ["e4", "Choisir une œuvre : XVIIIe et XIXe siècles", "#/p/nature/ajout/e4"], ["cartN", "Compléter les cartels et les sources de « Nature ? »", "#/p/nature/oeuvres"], ["x-p2a", "Faire le point sur mes autres portfolios, selon les consignes données en cours", "#/portfolios"], ["x-s6", "Noter mes impressions sur Fondre, vu le 9 février", "#/bilan"]] },
+    ["e3", "Choisir une œuvre : Renaissance et XVIIe siècle", "#/p/nature/ajout/e3"], ["e4", "Choisir une œuvre : XVIIIe et XIXe siècles", "#/p/nature/ajout/e4"], ["cartN", "Compléter les cartels et les sources de « Nature ? »", "#/p/nature/oeuvres"], ["x-p2a", "Faire le point sur mes autres portfolios, selon les consignes données en cours", "#/portfolios"], ["x-s6", "Noter mes impressions sur Fondre, vu le 9 février", "#/bilan"]] },
   { nom: "Avant les vacances de printemps", fin: "2027-04-09", but: "Relier les œuvres entre elles", taches: [
     ["e5", "Choisir une œuvre : avant-gardes du XXe siècle", "#/p/nature/ajout/e5"], ["x-p2b", "Reporter ici les œuvres choisies pour mes autres portfolios", "#/portfolios"], ["transN", "Préparer mes transitions pour « Nature ? »", "#/p/nature/expose"], ["x-s7", "Noter mes impressions sur le Shakespeare du 16 mars", "#/bilan"]] },
   { nom: "Avant l'atelier en salle informatique", fin: "2027-05-09", but: "Avoir deux exposés prêts à dire", taches: [
@@ -155,15 +155,22 @@ const SUJETS = {
   viollet: { nom: "Viollet-le-Duc", long: "Un artiste en son temps : Eugène Viollet-le-Duc (1814-1879)", fichier: "ViolletLeDuc" }
 };
 
-// Les six étapes du cours « Nature ? ». Compléter « cours » quand une étape a été étudiée.
+// Les six étapes du cours « Nature ? », d'après le Genially.
+// Chaque œuvre : [titre, repère, type d'œuvre]. Ajouter les œuvres quand l'étape a été étudiée.
 const ETAPES = [
-  { id: "e1", mvt: "Fusions", nom: "Préhistoire", cours: ["Grotte de Lascaux", "Mains négatives de Gargas", "Scène de Leang Karampuang"] },
-  { id: "e2", mvt: "Fusions", nom: "Antiquité et Moyen Âge", cours: ["Jardin de la villa de Livie", "Ara Pacis", "Très Riches Heures du duc de Berry", "La Dame à la licorne"] },
-  { id: "e3", mvt: "Naturalismes", nom: "Renaissance et XVIIe siècle", cours: ["Vertumne (Arcimboldo)", "Chasseurs dans la neige (Bruegel)", "Un déluge (Léonard de Vinci)", "La Grande Touffe d'herbes (Dürer)", "De humani corporis fabrica (Vésale)", "La Leçon d'anatomie du docteur Tulp (Rembrandt)", "Métamorphose des insectes du Surinam (Merian)", "Jardins de Versailles (Le Nôtre)", "Jardin sec du Ryōan-ji", "Fleurs dans un vase (Ruysch)", "Le Chant des oiseaux (Janequin)"] },
+  { id: "e1", mvt: "Fusions", nom: "Préhistoire", cours: [
+    ["Scène au cochon sauvage", "grotte de Leang Karampuang", "site"], ["Mains négatives", "grotte de Gargas", "site"], ["Salle des Taureaux", "grotte de Lascaux", "site"]] },
+  { id: "e2", mvt: "Fusions", nom: "Antiquité et Moyen Âge", cours: [
+    ["Statue du Tibre avec Romulus et Rémus", "Rome", "plastique"], ["Le jeune Zeus nourri par Amalthée", "Rome", "plastique"], ["Ara Pacis", "Rome", "site"], ["Fresque du jardin de la villa de Livie", "Rome", "plastique"],
+    ["Tapisserie de la Création", "Gérone", "plastique"], ["Coupole de la Genèse", "basilique Saint-Marc, Venise", "site"], ["La Chute, portes de Bernward", "Hildesheim", "site"], ["Le Déluge", "enluminure, Baltimore", "plastique"], ["Panneau du Barada", "mosquée des Omeyyades, Damas", "site"],
+    ["Plan de Saint-Gall", "Suisse", "plastique"], ["Jardin médiéval de Saint-Antoine-l'Abbaye", "Isère", "site"], ["Le Jardin de Déduit", "Roman de la Rose", "plastique"], ["Les Très Riches Heures du duc de Berry", "Chantilly", "plastique"], ["La Dame à la licorne", "musée de Cluny, Paris", "plastique"]] },
+  { id: "e3", mvt: "Naturalismes", nom: "Renaissance et XVIIe siècle", cours: [] },
   { id: "e4", mvt: "Naturalismes", nom: "XVIIIe et XIXe siècles", cours: [] },
   { id: "e5", mvt: "Ruptures", nom: "Avant-gardes du XXe siècle", cours: [] },
   { id: "e6", mvt: "Ruptures", nom: "XXe et XXIe siècles : enjeux contemporains", cours: [] }
 ];
+// Œuvres vues en classe en dehors de l'ordre chronologique
+const HORS = [["Princesse Mononoké", "Hayao Miyazaki", "film"], ["Collectes de végétaux et de terres", "herman de vries", "ephemere"]];
 
 const FILS = {
   A: "La nature est une construction",
@@ -437,7 +444,8 @@ V.ajout = (i, e) => {
   ${i === "nature" ? `<fieldset style="border:0;padding:0;margin:1.4rem 0 0"><legend class="lab" style="padding:0">Le test des trois oui</legend>${OUI.map((x, k) => `<label class="ck"><input type="checkbox" name="oui" value="${k}"><span>${x}</span></label>`).join("")}</fieldset><p class="note">Un « non » n'interdit pas le choix, mais il faudra savoir le défendre.</p>` : ""}<div class="l"><button class="b p">Accrocher cette œuvre</button></div></form>${et && !P(i).oe.some(o => o.etape === e) ? `<div class="sep"><p>${S.passe[e] ? "Tu as choisi de passer cette étape." : "Aucune œuvre de cette étape ne sert ta problématique ?"}</p>${bt("passer", S.passe[e] ? "Finalement, la garder" : "Passer cette étape", "", `data-e="${e}"`)}</div>` : ""}`;
 };
 const OUI = ["Elle répond à ma problématique, elle ne fait pas que me plaire.", "Je peux en parler deux minutes sans notes.", "Elle apporte du neuf à mon portfolio : un autre domaine, une autre culture, un autre rapport à la matière."];
-const vues = e => !e ? "<p>Une œuvre découverte lors d'une visite, d'un spectacle ou d'une lecture a toute sa place.</p>" : e.cours.length ? `<p><b>Quelques œuvres du cours</b></p><p>${e.cours.join(", ")}.</p><p class="note">Tu peux aussi en choisir une autre de la même période.</p>` : "<p>Cette étape n'a pas encore été étudiée en classe. Rien ne t'empêche de prendre de l'avance.</p>";
+const puces = l => `<div class="puces">${l.map(o => `<button type="button" class="b s" data-a="prendre" data-t="${esc(o[0])}" data-y="${o[2]}"><span><b>${o[0]}</b><br>${o[1]}</span></button>`).join("")}</div>`;
+const vues = e => !e ? `<p>Une œuvre découverte lors d'une visite, d'un spectacle ou d'une lecture a toute sa place.</p><p><b>Vues en classe</b></p>${puces(HORS)}` : e.cours.length ? `<p><b>Les œuvres du cours.</b> Touche celle que tu choisis, ou écris le titre d'une autre œuvre de la même période.</p>${puces(e.cours)}` : "<p>Cette étape n'a pas encore été étudiée en classe. Rien ne t'empêche de prendre de l'avance.</p>";
 
 V.oeuvre = (i, id) => {
   const k = P(i).oe.findIndex(o => o.id === id); if (k < 0) return `<p>Cette œuvre n'est plus dans le portfolio.</p><a class="b" href="#/p/${i}/oeuvres">Voir mes œuvres</a>`;
@@ -590,6 +598,7 @@ const A = {
   evoluer() { const f = $("#fprob"); f.hidden = false; f.dataset.mode = "neuf"; $("#blocr").hidden = $("#blocd").hidden = false; $("#np").focus(); },
   corriger() { const f = $("#fprob"); f.hidden = false; f.dataset.mode = "corr"; $("#blocr").hidden = $("#blocd").hidden = true; $("#np").focus(); },
   annulprob() { $("#fprob").hidden = true; },
+  prendre(b) { $("#at").value = b.dataset.t; $("#ay").value = b.dataset.y; $$("[data-a=prendre]").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#at").scrollIntoView({ block: "center" }); },
   passer(b) { const e = b.dataset.e, v = !S.passe[e]; S.passe[e] = v; change(); if (v) aller("#/p/nature/oeuvres"); else rendre(1); },
   tension(b) { const t = TENSIONS[b.dataset.k]; mettre("pf.nature.at.a", t[0]); mettre("pf.nature.at.b", t[1]); $('[data-b="pf.nature.at.a"]').value = t[0]; $('[data-b="pf.nature.at.b"]').value = t[1]; },
   monter(b) { bouger(b, -1); }, descendre(b) { bouger(b, 1); },
