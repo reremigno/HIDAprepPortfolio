@@ -44,6 +44,10 @@ ol.retro,ul.taches,ol.meth{list-style:none;margin:0;padding:0}.retro>li{position
 .taches li{display:flex;align-items:center;gap:.8rem;border-top:1px solid var(--trait);min-height:48px}.taches .tl{display:flex;gap:.7rem;align-items:flex-start;flex:1;padding:.65rem 0;color:var(--encre);text-decoration:none;line-height:1.35}.taches .tl i{flex:none;width:21px;height:21px;border:2px solid var(--foret2);border-radius:50%;margin-top:.05rem;display:grid;place-items:center}.taches .fait i{background:var(--foret2)}.taches .fait i:before{content:"";width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}.taches .ck{flex:1;margin:0;padding:.65rem 0;line-height:1.35}.taches .ck input{margin-top:.05rem}.taches .fait{color:var(--doux)}.taches .fait .tl{color:var(--doux)}.vers-l{padding:.7rem 0}
 .meth{counter-reset:m}.meth>li{counter-increment:m;border-bottom:1px solid var(--trait)}.meth summary{list-style:none;display:flex;gap:.8rem;align-items:baseline;min-height:48px}.meth summary::-webkit-details-marker{display:none}.meth summary:before{content:counter(m);font-family:Fraunces,serif;font-size:1.5rem;line-height:1;color:var(--orf);min-width:1.1rem}.meth p{margin:0 0 1rem 1.9rem}
 .bref{margin:0}.bref dt{font-weight:700;margin-top:.9rem}.bref dd{margin:0}
+nav.princ button{background:none;border:0;border-bottom:3px solid transparent;color:#E4EFE8;padding:.6rem .75rem;display:flex;gap:.45rem;align-items:center;font-size:.96rem;cursor:pointer}
+body:has(dialog[open]){overflow:hidden}#fen{width:min(94vw,520px);max-width:none;max-height:min(92dvh,760px);padding:1.3rem 1.3rem 0;background:var(--papier);overflow:auto}#fen.sauve{padding-bottom:1.2rem}#fen section{margin:1.2rem 0 0}.fermer{position:absolute;right:.4rem;top:.3rem;width:46px;height:46px;border:0;background:none;font-size:1.9rem;line-height:1;cursor:pointer;color:var(--foret)}
+.av{display:flex;gap:4px;margin:.3rem 2.6rem 1rem 0}.av i{flex:1;height:5px;background:var(--trait)}.av i.on{background:var(--foret)}.vue{background:#fff;border:1px solid var(--trait);padding:1rem;margin:.9rem 0;display:flex;flex-direction:column;gap:.6rem;align-items:center;justify-content:center;min-height:150px;font-size:.92rem}.vue p{margin:0}.vue .cit{font-size:1.2rem}.vue .b{cursor:default}.vue .m{margin:0;width:100%;min-height:0;padding:1rem}.vue .tete.m .nx{margin:0 0 .4rem}.vue .scene.m{gap:.2rem}.vue .mur.m{padding:0}.vue .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:0 .6rem;padding:0 .8rem .8rem;margin:0;overflow:visible}.vue .acc{min-width:0}.vue .acc:before{height:14px}.vue .cadre{height:84px;border-width:4px;font-size:.78rem}.vue .cadre.vide{border-width:2px;padding:.2rem}.vue .acc b{font-size:.78rem}.vue .cartel{box-shadow:none}.fic{font-size:.88rem;border-bottom:2px solid var(--or)}.cc{width:21px;height:21px;flex:none;background:var(--foret);border-radius:3px;display:grid;place-items:center}.cc:before{content:"";width:10px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+#tg:focus{outline:0}.pied{position:sticky;bottom:0;background:var(--papier);display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;padding:.8rem 0 1rem;border-top:1.5px solid var(--trait);margin-top:1rem}.pied .b{padding:.45rem .3rem;min-height:46px}.som{margin:.8rem 0 1.2rem;padding:0;list-style:none;counter-reset:g}.som li{counter-increment:g;border-bottom:1px solid var(--trait)}.som button{width:100%;text-align:left;background:none;border:0;min-height:48px;padding:.5rem 0;cursor:pointer;font-weight:700;display:flex;gap:.8rem;align-items:baseline}.som button:before{content:counter(g);font-family:Fraunces,serif;color:var(--orf);font-size:1.2rem;min-width:1rem}
 /* la cimaise : mur d'accrochage */
 .mur{background:var(--foret);color:#fff;margin:0 calc(50% - 50vw);padding:1.6rem 0 1.8rem}
 .mur .in{max-width:1080px;margin:auto;padding:0 1rem}.mur a{color:inherit}
@@ -78,7 +82,7 @@ dialog{border:0;border-radius:6px;padding:1.4rem;max-width:min(92vw,480px);color
 #print{display:none}
 @media(max-width:560px){.sous{gap:0}.sous a{padding:.55rem .5rem;font-size:.93rem}th,td{padding:.5rem .3rem;font-size:.84rem}td .ck{gap:.25rem;flex-wrap:wrap}.marque i{display:none}.etat{font-size:.76rem}.barre{gap:.6rem;padding:.5rem .8rem}.oe{grid-template-columns:64px 1fr;gap:.8rem}.vig{width:64px;height:64px}}
 @media(max-width:760px){
-nav.princ{position:fixed;bottom:0;left:0;right:0;z-index:25;background:var(--foret);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -1px 0 #ffffff30}nav.princ>div{display:grid;grid-template-columns:repeat(5,1fr);padding:0;overflow:visible}nav.princ a{flex-direction:column;gap:.1rem;font-size:.78rem;padding:.45rem 0 .4rem;border:0;border-top:3px solid transparent;min-height:56px;justify-content:center}nav.princ a[aria-current]{border-color:var(--or);color:var(--or)}
+nav.princ{position:fixed;bottom:0;left:0;right:0;z-index:25;background:var(--foret);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -1px 0 #ffffff30}nav.princ>div{display:grid;grid-template-columns:repeat(6,1fr);padding:0;overflow:visible}nav.princ a,nav.princ button{flex-direction:column;gap:.1rem;font-size:clamp(.64rem,3vw,.78rem);min-width:0;padding:.45rem 0 .4rem;border:0;border-top:3px solid transparent;min-height:56px;justify-content:center}nav.princ a[aria-current]{border-color:var(--or);color:var(--or)}
 main{padding-bottom:7rem}#toast{bottom:calc(5rem + env(safe-area-inset-bottom))}.b.s{min-height:44px}section{margin:1.8rem 0}.l>.b.p,.tete .b{width:100%}
 .jeu header,.jeu nav.princ{display:none}.jeu main{padding:0}.jeu .scene{margin:0!important;min-height:100dvh;padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom))}.jeu .scene .im{min-height:0}.jeu .scene .im img{max-height:calc(100dvh - 330px)}.jeu .scene .l{gap:.45rem}.jeu .scene .l .b{flex:1 1 auto}
 .mur .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:0 .8rem;overflow:visible;padding:0 1rem}.acc{flex:none;min-width:0;margin-bottom:.8rem}.acc:before{height:14px}.cadre{height:104px;border-width:4px}.cadre.vide{font-size:.82rem;padding:.3rem}.cadre span{font-size:.82rem;padding:.2rem;overflow-wrap:anywhere}.acc b{font-size:.82rem}.acc em{font-size:.8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mur{padding:0 0 .6rem}.mur .rail{border-top-width:4px;margin-top:0}}
@@ -88,10 +92,10 @@ main{padding-bottom:7rem}#toast{bottom:calc(5rem + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
-<header><div class="barre"><a class="marque" href="#/">Portfolio <i style="font-style:normal">d’histoire des arts</i></a><span class="etat" role="status"></span><button type="button" class="b s" data-a="exporter">Ma copie</button></div></header>
+<header><div class="barre"><a class="marque" href="#/">Portfolio <i style="font-style:normal">d’histoire des arts</i></a><span class="etat" role="status"></span><button type="button" class="b s" data-a="sauvegarde">Sauvegarde</button></div></header>
 <nav class="princ" aria-label="Menu principal"><div></div></nav>
 <main></main>
-<div id="print"></div><dialog></dialog><div id="toast" role="status"></div>
+<div id="print"></div><dialog></dialog><dialog id="fen" aria-label="Guide et sauvegarde"></dialog><div id="toast" role="status"></div>
 <noscript>Cette appli a besoin de JavaScript.</noscript>
 <script>
 /* ═══════════════════════════════════════════════════════════════
@@ -130,6 +134,19 @@ const METHODE = [
   ["Justifier mon choix", "Je décris ce que je vois ou j'entends, j'explique ce que cela produit, puis je montre en quoi l'œuvre répond à ma question."],
   ["Relier aux autres œuvres", "Je cherche une ressemblance, une opposition ou une évolution, et je dis ce que le rapprochement apporte."],
   ["Mettre en forme dans Canva", "Une ou deux œuvres par diapositive, avec leur cartel et leur source. Aucun commentaire écrit : tout le reste se dit à l'oral."]
+];
+
+// Tutoriel de l'onglet « Guide » : [titre, texte, illustration (voir VUES dans le moteur), bouton, lien]
+const GUIDE = [
+  ["Suivre le planning", ["L'appli s'ouvre sur la période en cours. Le bouton jaune te donne la prochaine chose à faire.", "La plupart des tâches se cochent toutes seules quand tu as fait le travail."], "planning", "Voir le planning", "#/"],
+  ["Noter ma problématique", ["Dans « Portfolios », ouvre « Nature ? » et recopie la question que tu as fixée en début d'année, avec sa date.", "Si elle change, touche « Faire évoluer ma problématique ». Les anciennes versions restent visibles."], "prob", "Noter ma problématique", "#/p/nature/prob"],
+  ["Accrocher une œuvre", ["Dans l'onglet « Œuvres », touche un cadre vide. Donne le titre, le type d'œuvre, et passe le test des trois oui.", "Si aucune œuvre de cette étape ne te convient, tu peux la passer."], "mur", "Voir mes œuvres", "#/p/nature/oeuvres"],
+  ["Compléter sa fiche", ["Ajoute une image, puis remplis le cartel et la source. Les mentions manquantes s'affichent sous le cartel.", "Écris ensuite le lien avec ta problématique, ton analyse et ton ressenti. Tu peux t'arrêter et revenir quand tu veux."], "cartel", "Voir mes œuvres", "#/p/nature/oeuvres"],
+  ["Tenir mon bilan", ["Dans « Bilan », coche les spectacles que tu as vus et note un moment précis, dès le lendemain si possible.", "Ajoute aussi tes expositions, tes films, tes voyages : ils nourrissent l'entretien."], "bilan", "Ouvrir mon bilan", "#/bilan"],
+  ["M'entraîner à l'oral", ["Dans « Oral », l'appli tire un portfolio au sort et lance le chronomètre. Fais glisser les images avec le doigt.", "Le jury te pose ensuite des questions, puis tu te situes sur la grille du bac."], "oral", "Ouvrir l'oral", "#/oral"],
+  ["Sauvegarder mon travail", ["Touche « Sauvegarde » en haut de l'écran, puis « Télécharger ma sauvegarde ». Tu obtiens un fichier dont le nom se termine par .json.", "Fais-le à la fin de chaque séance. Ce fichier contient tout : textes, images, bilan et oraux."], "sauver", "", "sauvegarde"],
+  ["Reprendre sur un autre appareil", ["1. Envoie-toi le fichier .json, par l'ENT, par courriel ou sur une clé USB.", "2. Sur l'autre appareil, enregistre ce fichier, puis ouvre l'appli.", "3. Touche « Sauvegarde », « Charger une sauvegarde », et choisis le fichier.", "Le fichier chargé remplace ce qui se trouve sur l'appareil. Les deux appareils ne se mettent pas à jour tout seuls : repars toujours de ta dernière sauvegarde."], "charger", "", "sauvegarde"],
+  ["Préparer le dossier du bac", ["Dans « Dossier », l'appli vérifie tes deux portfolios et te signale ce qui manque.", "Tu peux y imprimer les planches avec cartels et sources, ainsi que tes fiches de révision."], "dossier", "Ouvrir mon dossier", "#/verif"]
 ];
 
 const SUJETS = {
@@ -293,10 +310,10 @@ function change() { S.maj = new Date().toISOString(); clearTimeout(minuterie); e
 async function garder() { clearTimeout(minuterie); minuterie = 0; if (bloque) return; try { await ecrire(); stock = true; canal && canal.postMessage("maj"); } catch (e) { stock = false; } etat(); }
 function etat(t) {
   const e = $(".etat"); if (!e) return; if (t) { e.textContent = t; typo(e); return; }
-  if (bloque) t = "Ouvert dans un autre onglet"; else if (!stock) t = "Rien n'est gardé ici : télécharge ta copie";
+  if (bloque) t = "Ouvert dans un autre onglet"; else if (!stock) t = "Rien n'est gardé ici : télécharge une sauvegarde";
   else if (!S.maj) t = "Aucune saisie pour l'instant";
   else { const h = new Date(S.maj), j = S.copie ? Math.floor((Date.now() - new Date(S.copie)) / 864e5) : -1;
-    t = "Enregistré à " + h.getHours() + " h " + String(h.getMinutes()).padStart(2, "0") + "\n" + (j < 0 ? "Aucune copie téléchargée" : S.copie >= S.maj ? "Copie à jour" : j < 1 ? "Copie du jour à refaire" : "Copie : il y a " + j + " j"); }
+    t = "Enregistré à " + h.getHours() + " h " + String(h.getMinutes()).padStart(2, "0") + "\n" + (j < 0 ? "Pas encore de sauvegarde" : S.copie >= S.maj ? "Sauvegarde à jour" : j < 1 ? "Sauvegarde à refaire" : "Sauvegarde : il y a " + j + " j"); }
   e.style.whiteSpace = "pre-line"; e.textContent = t; typo(e);
 }
 const lirePath = p => p.split(".").reduce((o, k) => o?.[k], S);
@@ -375,7 +392,7 @@ V.accueil = () => {
   const f = PLANNING[k], retard = PLANNING.slice(0, k).flatMap(x => x.taches).filter(t => !faite(t)), reste = f.taches.filter(t => !faite(t)), suite = retard[0] || reste[0], j = ecart(finPhase(f)), sur = !f.jalon || (f.jalon === "cle" ? REGLAGES.dateCle : REGLAGES.dateOral);
   const tache = t => t[0].startsWith("x-") ? `<li class="${faite(t) ? "fait" : ""}"><label class="ck"><input type="checkbox" data-b="manuel.${t[0]}" data-r="1" ${faite(t) ? "checked" : ""}><span>${t[1]}</span></label>${faite(t) ? "" : `<a class="vers-l" href="${t[2]}">Ouvrir</a>`}</li>` : `<li class="${faite(t) ? "fait" : ""}"><a class="tl" href="${t[2]}"><i aria-hidden="true"></i><span>${t[1]}${faite(t) ? '<span class="vh"> (fait)</span>' : ""}</span></a></li>`;
   return `<div class="tete"><div class="in"><p class="jr">${frDate(jour())}</p><h1>${f.nom}</h1><p>${f.but}. ${sur && j >= 0 ? (j === 0 ? "Dernier jour." : `Encore ${j} jour${j > 1 ? "s" : ""}.`) : ""}</p>${suite ? `<p class="nx">${retard.length ? `À rattraper (${retard.length})` : "À faire maintenant"}</p><a class="b o" href="${suite[2]}">${suite[1]}</a>` : `<p class="nx">Tu es à jour pour cette période.</p><a class="b o" href="#/oral">M'entraîner à l'oral</a>`}</div></div>
-  ${!S.maj ? `<div class="conseil"><p>Tout reste sur cet appareil : rien n'est envoyé sur Internet. Télécharge « Ma copie » en fin de séance.</p>${bt("importer", "J'ai déjà une copie", "s")}</div>` : ""}
+  ${!S.maj ? `<div class="conseil"><p>Tout reste sur cet appareil : rien n'est envoyé sur Internet. Touche « Sauvegarde » à la fin de chaque séance.</p><div class="l">${bt("guide", "Suivre le guide", "s")}${bt("importer", "Charger une sauvegarde", "s")}</div></div>` : ""}
   <section><h2>De maintenant à l'oral</h2><ol class="retro">${PLANNING.map((x, n) => { const ok = x.taches.filter(faite).length, tot = x.taches.length; return `<li class="${n < k ? "passe" : n === k ? "ici" : ""}"><details ${n === k ? "open" : ""}><summary><span class="ti">${x.nom}</span><small>${quand(x)}</small><small class="${ok === tot ? "ok" : n < k ? "ko" : ""}">${ok === tot ? "Tout est fait" : ok + " sur " + tot + (n < k ? ", à rattraper" : "")}</small></summary><ul class="taches">${x.taches.map(tache).join("")}</ul></details></li>`; }).join("")}</ol></section>
   <section><h2>La méthode, œuvre après œuvre</h2><p>À chaque étape du cours, les six mêmes gestes.</p><ol class="meth">${METHODE.map(m => `<li><details><summary>${m[0]}</summary><p>${m[1]}</p></details></li>`).join("")}</ol></section>
   <section><h2>L'épreuve en bref</h2><dl class="bref"><dt>Deux portfolios</dt><dd>Sur deux questions du programme, avec trois à huit œuvres chacun.</dd><dt>Tirage au sort</dt><dd>Tu présentes l'un des deux, sans temps de préparation.</dd><dt>Exposé, 15 min au maximum</dt><dd>Sans notes, avec tes images et tes sons.</dd><dt>Entretien, le temps restant</dt><dd>Trente minutes en tout. Le jury peut revenir sur l'autre portfolio.</dd></dl></section>`;
@@ -471,7 +488,7 @@ V.verif = () => { const d = S.duo.length ? S.duo : IDS.filter(i => P(i).oe.lengt
   <section class="sep"><h2>Mon nom sur les fichiers</h2><div class="deux"><div>${champ("prenom", "Prénom")}</div><div>${champ("nom", "Nom")}</div></div></section>
   <section class="sep"><h2>Avant de remettre la clé USB</h2><p>${REGLAGES.dateCle ? "À remettre au plus tard le " + frDate(REGLAGES.dateCle) + "." : "Elle se remet au plus tard quinze jours avant l'épreuve. Ton professeur te donnera la date."}</p>${MANUEL.map(m => coche("manuel." + m[0], m[1])).join("")}</section>
   <section class="sep"><h2>Imprimer</h2><p>Les planches reprennent chaque image avec son cartel et sa source, sans commentaire : c'est ce que demande le dossier imprimé. Vérifie la qualité des images. Les fiches de révision, elles, sont pour toi seul.</p>${d.length ? `<div class="l">${bt("imprplanches", "Imprimer les planches", "p")}${bt("imprfiches", "Imprimer mes fiches de révision")}</div>` : "<p>Ajoute des œuvres pour pouvoir imprimer.</p>"}</section>
-  <section class="sep"><h2>Copie de sauvegarde</h2><p>Un seul fichier contient tout ton travail. Garde-le sur ton ENT ou sur une clé.</p><div class="l">${bt("exporter", "Télécharger ma copie", "p")}${bt("importer", "Reprendre une copie")}${bt("effacer", "Effacer mon travail de cet appareil", "d")}</div></section>`; };
+  <section class="sep"><h2>Sauvegarde</h2><p>Un seul fichier contient tout ton travail. Garde-le sur ton ENT ou sur une clé.</p><div class="l">${bt("exporter", "Télécharger ma sauvegarde", "p")}${bt("importer", "Charger une sauvegarde")}${bt("effacer", "Effacer mon travail de cet appareil", "d")}</div></section>`; };
 
 /* ── Oral blanc ── */
 let T = null, tic = 0;
@@ -512,6 +529,39 @@ V.cartes = () => { C ??= { l: paquet(), dos: false, su: 0, tot: 0 }; C.tot ||= C
   if (!C.l.length) return `<h1>Mes cartes</h1><p>Tu as revu les ${C.tot} cartes.</p><div class="l">${bt("recartes", "Recommencer", "p")}<a class="b" href="#/oral">Retour à l'oral</a></div>`;
   const c = C.l[0]; return `<h1>Mes cartes</h1><p class="note">${C.su} sue${C.su > 1 ? "s" : ""} sur ${C.tot}. Une carte manquée revient plus tard.</p>${C.dos ? `<div class="carte" style="cursor:default">${c.v}</div><div class="l">${bt("su", "Je savais", "p")}${bt("revoir", "À revoir")}</div>` : `<button type="button" class="carte" data-a="retourner">${c.r}</button><div class="l">${bt("retourner", "Retourner la carte", "p")}</div>`}`; };
 
+/* ── Guide et sauvegarde ── */
+const faux = (t, c = "") => `<span class="b ${c}">${t}</span>`;
+const VUES = {
+  planning: () => `<div class="tete m"><p class="nx">À faire maintenant</p>${faux("Choisir une œuvre", "o")}</div>`,
+  prob: () => `<p class="cit">Comment… ?</p>${faux("Faire évoluer ma problématique", "p")}`,
+  mur: () => `<div class="mur m"><div class="rail">${["", "vide", "vide"].map((x, k) => `<span class="acc"><span class="cadre ${x}"><span>${x ? "Choisir une œuvre" : "Lascaux"}</span></span><b>${["Préhistoire", "Antiquité", "Renaissance"][k]}</b></span>`).join("")}</div></div>`,
+  cartel: () => `<div class="cartel"><b>Albrecht Dürer (1471-1528)</b><br><em>La Grande Touffe d'herbes</em><br>1503<br>aquarelle et gouache sur papier<br>Vienne, Albertina</div><p class="ko">Ajoute la source du document.</p>`,
+  bilan: () => `<p><b><em>Fondre</em></b><br>Cie Infini Dehors. Marionnettes</p><p class="ck"><i class="cc"></i><span>J'ai vu ce spectacle</span></p>`,
+  oral: () => `<div class="scene m"><span class="chr">14:32</span><p>« Pourquoi avoir présenté vos œuvres dans cet ordre ? »</p></div>`,
+  sauver: () => faux("Sauvegarde", "o") + faux("Télécharger ma sauvegarde", "p") + `<p class="fic">Portfolio_HDA_Lea.json</p>`,
+  charger: () => faux("Sauvegarde", "o") + faux("Charger une sauvegarde"),
+  dossier: () => `<p><span class="ok">Fait.</span> Cartels complets</p><p><span class="ko">À faire.</span> Titre bref</p>${faux("Imprimer les planches", "p")}`
+};
+let G = 0;
+function fenetre(h, cl) { const d = $("#fen"); d.className = cl; d.innerHTML = `<button type="button" class="fermer" data-a="fermer" aria-label="Fermer">×</button>` + h; typo(d); if (!d.open) d.showModal(); d.scrollTop = 0; }
+const fermer = () => { const d = $("#fen"); if (d.open) d.close(); };
+function guide(k) {
+  G = k; if (k < 0) return fenetre(`<h2>Guide</h2><ol class="som">${GUIDE.map((g, i) => `<li><button type="button" data-a="etape" data-k="${i}">${g[0]}</button></li>`).join("")}</ol>`, "guide");
+  const g = GUIDE[k], dernier = k === GUIDE.length - 1;
+  fenetre(`<p class="note">Étape ${k + 1} sur ${GUIDE.length}</p><div class="av" aria-hidden="true">${GUIDE.map((x, i) => `<i class="${i <= k ? "on" : ""}"></i>`).join("")}</div><div class="corps"><h2 tabindex="-1" id="tg">${g[0]}</h2><div class="vue" aria-hidden="true">${VUES[g[2]]?.() || ""}</div>${g[1].map(t => `<p>${t}</p>`).join("")}<p>${g[4] === "sauvegarde" ? bt("sauvegarde", "Ouvrir la sauvegarde", "s") : `<a class="b s" data-a="fermer" href="${g[4]}">${g[3]}</a>`}</p></div><div class="pied">${bt("etape", "Précédent", "", `data-k="${k - 1}" ${k ? "" : "disabled"}`)}${bt("etape", "Sommaire", "", 'data-k="-1"')}${dernier ? bt("fermer", "Terminer", "p") : bt("etape", "Suivant", "p", `data-k="${k + 1}"`)}</div>`, "guide");
+  $("#tg").focus({ preventScroll: true });
+}
+const nomFichier = () => { const d = new Date(), p = x => String(x).padStart(2, "0"); return `Portfolio_HDA_${(S.prenom || "eleve").normalize("NFD").replace(/[^A-Za-z0-9]/g, "")}_${jour()}_${p(d.getHours())}h${p(d.getMinutes())}.json`; };
+const leFichier = () => new File([JSON.stringify(S)], nomFichier(), { type: "application/json" });
+const partageable = () => { try { return matchMedia("(pointer:coarse)").matches && !!navigator.canShare?.({ files: [new File(["{}"], "a.json", { type: "application/json" })] }); } catch (e) { return false; } };
+function sauvegarde() {
+  fenetre(`<h2>Sauvegarde</h2><p>${!S.maj ? "Tu n'as encore rien saisi sur cet appareil." : S.copie && S.copie >= S.maj ? "Ta dernière sauvegarde est à jour." : S.copie ? `Dernière sauvegarde le ${frDate(S.copie)}. Tu as travaillé depuis : refais-en une.` : "Tu n'as pas encore de sauvegarde. Ton travail n'existe que dans ce navigateur."}</p>
+  <section><h3>Garder mon travail</h3><p>Un fichier .json avec tous tes textes, tes images, ton bilan et tes oraux.</p><div class="l">${bt("exporter", "Télécharger ma sauvegarde", "p")}${partageable() ? bt("partager", "Envoyer le fichier") : ""}</div></section>
+  <section class="sep"><h3>Continuer sur cet appareil</h3><p>Choisis le fichier .json enregistré sur ton autre appareil. Il remplacera ce qui se trouve ici.</p><div class="l">${bt("importer", "Charger une sauvegarde")}</div></section>
+  <p>${bt("etape", "Comment faire ?", "s", `data-k="${GUIDE.findIndex(g => g[2] === "charger")}"`)}</p>`, "sauve");
+}
+async function partager() { const avant = [S.copie, S.maj]; S.copie = S.maj = new Date().toISOString(); try { await navigator.share({ files: [leFichier()] }); garder(); fermer(); toast("Sauvegarde envoyée."); } catch (e) { [S.copie, S.maj] = avant; if (e.name !== "AbortError") toast("L'envoi n'a pas fonctionné. Télécharge plutôt le fichier."); } }
+
 /* ── Impression ── */
 function imprimer(h) { const p = $("#print"); p.innerHTML = h; typo(p); Promise.all($$("img", p).map(i => i.decode().catch(() => 0))).then(() => window.print()); }
 const qui = () => [S.prenom, S.nom].filter(Boolean).map(esc).join(" ");
@@ -523,19 +573,19 @@ const bilanImpr = () => { const b = S.bilan, L = (t, v) => v && v.trim() ? `<p><
 /* ── Fichiers et images ── */
 const toast = t => { const e = $("#toast"); e.textContent = fr(t); e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 3200); };
 function demander(titre, texte, oui, danger) { return new Promise(ok => { const d = $("dialog"); d.innerHTML = `<h2>${titre}</h2><p>${texte}</p><div class="l"><button class="b ${danger ? "d" : "p"}" value="1">${oui}</button><button class="b" value="">Annuler</button></div>`; typo(d); d.returnValue = ""; $$("button", d).forEach(b => b.onclick = () => d.close(b.value)); d.onclose = () => ok(!!d.returnValue); d.showModal(); }); }
-function exporter() { S.copie = S.maj = new Date().toISOString(); garder(); const u = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })), a = document.createElement("a"); a.href = u; a.download = `Portfolio_HDA_${(S.prenom || "eleve").normalize("NFD").replace(/[^A-Za-z0-9]/g, "")}_${jour()}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4e3); toast("Copie téléchargée. Range-la en lieu sûr."); }
-function choisirFichier(accept, f) { const i = document.createElement("input"); i.type = "file"; i.accept = accept; i.style.display = "none"; document.body.append(i); i.onchange = () => { i.files[0] && f(i.files[0]); i.remove(); }; i.click(); }
-async function importer(f) { let d; try { d = JSON.parse(await f.text()); if (d?.v !== 2 || !d.pf) throw 0; } catch (e) { return toast("Ce fichier n'est pas une copie de cette appli. Cherche le fichier dont le nom commence par « Portfolio_HDA »."); }
+function exporter() { S.copie = S.maj = new Date().toISOString(); garder(); const f = leFichier(), u = URL.createObjectURL(f), a = document.createElement("a"); a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4e3); fermer(); toast("Sauvegarde téléchargée : " + f.name); }
+function choisirFichier(accept, f) { const i = document.createElement("input"); i.type = "file"; if (accept) i.accept = accept; i.style.display = "none"; document.body.append(i); i.onchange = () => { i.files[0] && f(i.files[0]); i.remove(); }; i.click(); }
+async function importer(f) { let d; try { d = JSON.parse(await f.text()); if (d?.v !== 2 || !d.pf) throw 0; } catch (e) { sauvegarde(); const a = document.createElement("div"); a.className = "alerte"; a.id = "errf"; a.setAttribute("role", "alert"); a.textContent = "Ce fichier n'est pas une sauvegarde de cette appli. Cherche le fichier dont le nom commence par « Portfolio_HDA ». Le travail présent ici n'a pas été modifié."; typo(a); $("#fen h2").after(a); return;; }
   d = normaliser(d); const q = x => x.maj ? frDate(x.maj) + " à " + new Date(x.maj).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "jamais";
-  if (S.maj && !await demander("Reprendre cette copie ?", `Elle remplacera le travail présent sur cet appareil. Copie : ${q(d)}. Cet appareil : ${q(S)}.${d.maj < S.maj ? " Attention, la copie est plus ancienne." : ""}`, "Remplacer", d.maj < S.maj)) return;
-  S = d; T = C = null; await garder(); rendre(); toast("Copie reprise."); }
+  fermer(); if (S.maj && !await demander("Charger cette sauvegarde ?", `Elle remplacera le travail présent sur cet appareil. Sauvegarde : ${q(d)}. Cet appareil : ${q(S)}.${d.maj < S.maj ? " <b>Attention, la sauvegarde est plus ancienne que ton travail ici.</b>" : ""}`, "Remplacer", d.maj < S.maj)) return;
+  S = d; T = C = null; await garder(); rendre(); toast("Sauvegarde chargée. Tu peux continuer ici."); }
 async function reduire(f) { const u = URL.createObjectURL(f); try { const i = new Image(); i.src = u; await i.decode(); const r = Math.min(1, 1400 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(i.naturalWidth * r)); c.height = Math.max(1, Math.round(i.naturalHeight * r)); const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", .82); } finally { URL.revokeObjectURL(u); } }
 const trouver = id => { for (const i of IDS) { const o = P(i).oe.find(x => x.id === id); if (o) return o; } };
 
 /* ── Actions ── */
 const A = {
-  exporter, importer: () => choisirFichier(".json,application/json", importer),
-  async effacer() { if (await demander("Effacer ton travail de cet appareil ?", "Cette action est définitive. Vérifie d'abord que tu as téléchargé ta copie.", "Effacer", true)) { S = vide(); T = C = null; await garder(); aller("#/"); } },
+  exporter, importer: () => choisirFichier("", importer), partager, sauvegarde, fermer, guide: () => guide(0), etape: b => guide(+b.dataset.k),
+  async effacer() { if (await demander("Effacer ton travail de cet appareil ?", "Cette action est définitive. Vérifie d'abord que tu as téléchargé ta sauvegarde.", "Effacer", true)) { S = vide(); T = C = null; await garder(); aller("#/"); } },
   evoluer() { const f = $("#fprob"); f.hidden = false; f.dataset.mode = "neuf"; $("#blocr").hidden = $("#blocd").hidden = false; $("#np").focus(); },
   corriger() { const f = $("#fprob"); f.hidden = false; f.dataset.mode = "corr"; $("#blocr").hidden = $("#blocd").hidden = true; $("#np").focus(); },
   annulprob() { $("#fprob").hidden = true; },
@@ -570,7 +620,7 @@ function rendre(garde) {
   if (r[0] === "p" && IDS.includes(r[1])) { h = ["prob", "oeuvres", "ajout", "expose", "entretien"].includes(r[2]) ? V[r[2]](r[1], r[3]) : V.prob(r[1]); cle = "#/portfolios"; }
   else if (r[0] === "o" && IDS.includes(r[1])) { h = V.oeuvre(r[1], r[2]); cle = "#/portfolios"; }
   else if (["portfolios", "bilan", "choix", "verif", "oral", "cartes"].includes(r[0])) { h = V[r[0]](); if (r[0] === "cartes") cle = "#/oral"; if (r[0] === "choix") cle = "#/portfolios"; } else { h = V.accueil(); cle = "#/"; }
-  const m = $("main"), ouverts = garde ? $$("details", m).map(x => [$("summary", x).textContent, x.open]) : []; m.innerHTML = h; document.body.classList.toggle("jeu", r[0] === "oral" && !!T && T.ph !== "grille"); typo(m); $("nav.princ>div").innerHTML = MENU.map(x => `<a href="${x[0]}" ${x[0] === cle ? 'aria-current="page"' : ""}>${ico(x[2])}<span>${x[1]}</span></a>`).join(""); typo($("nav.princ")); for (const [t, o] of ouverts) { const d = $$("details", m).find(x => $("summary", x).textContent === t); if (d) d.open = o; } const sc = $(".sous [aria-current]"); if (sc) sc.parentNode.scrollLeft = sc.offsetLeft - 80;
+  const m = $("main"), ouverts = garde ? $$("details", m).map(x => [$("summary", x).textContent, x.open]) : []; m.innerHTML = h; document.body.classList.toggle("jeu", r[0] === "oral" && !!T && T.ph !== "grille"); typo(m); $("nav.princ>div").innerHTML = MENU.map(x => `<a href="${x[0]}" ${x[0] === cle ? 'aria-current="page"' : ""}>${ico(x[2])}<span>${x[1]}</span></a>`).join("") + `<button type="button" data-a="guide">${ico("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8v.1")}<span>Guide</span></button>`; typo($("nav.princ")); for (const [t, o] of ouverts) { const d = $$("details", m).find(x => $("summary", x).textContent === t); if (d) d.open = o; } const sc = $(".sous [aria-current]"); if (sc) sc.parentNode.scrollLeft = sc.offsetLeft - 80;
   scrollTo({ top: garde ? y : 0, behavior: "instant" }); if (T && (T.ph === "expose" || T.ph === "entretien") && r[0] === "oral") battre(); etat();
 }
 
