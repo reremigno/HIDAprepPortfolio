@@ -49,6 +49,7 @@ body:has(dialog[open]){overflow:hidden}#fen{width:min(94vw,520px);max-width:none
 .av{display:flex;gap:4px;margin:.3rem 2.6rem 1rem 0}.av i{flex:1;height:5px;background:var(--trait)}.av i.on{background:var(--foret)}.vue{background:#fff;border:1px solid var(--trait);padding:1rem;margin:.9rem 0;display:flex;flex-direction:column;gap:.6rem;align-items:center;justify-content:center;min-height:150px;font-size:.92rem}.vue p{margin:0}.vue .cit{font-size:1.2rem}.vue .b{cursor:default}.vue .m{margin:0;width:100%;min-height:0;padding:1rem}.vue .tete.m .nx{margin:0 0 .4rem}.vue .scene.m{gap:.2rem}.vue .mur.m{padding:0}.vue .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:0 .6rem;padding:0 .8rem .8rem;margin:0;overflow:visible}.vue .acc{min-width:0}.vue .acc:before{height:14px}.vue .cadre{height:84px;border-width:4px;font-size:.78rem}.vue .cadre.vide{border-width:2px;padding:.2rem}.vue .acc b{font-size:.78rem}.vue .cartel{box-shadow:none}.fic{font-size:.88rem;border-bottom:2px solid var(--or)}.cc{width:21px;height:21px;flex:none;background:var(--foret);border-radius:3px;display:grid;place-items:center}.cc:before{content:"";width:10px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
 #tg:focus{outline:0}.pied{position:sticky;bottom:0;background:var(--papier);display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;padding:.8rem 0 1rem;border-top:1.5px solid var(--trait);margin-top:1rem}.pied .b{padding:.45rem .3rem;min-height:46px}.som{margin:.8rem 0 1.2rem;padding:0;list-style:none;counter-reset:g}.som li{counter-increment:g;border-bottom:1px solid var(--trait)}.som button{width:100%;text-align:left;background:none;border:0;min-height:48px;padding:.5rem 0;cursor:pointer;font-weight:700;display:flex;gap:.8rem;align-items:baseline}.som button:before{content:counter(g);font-family:Fraunces,serif;color:var(--orf);font-size:1.2rem;min-width:1rem}
 .puces{display:grid;gap:.45rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));margin:.6rem 0 .2rem}.puces .b{justify-content:flex-start;text-align:left;font-weight:400;background:#fff;line-height:1.3;padding:.45rem .7rem}.puces [aria-pressed=true]{background:var(--foret);color:#fff}
+#iat{field-sizing:fixed;height:15rem;font-size:.9rem;line-height:1.45}.pas{padding-left:1.4rem;max-width:68ch}.pas li{margin:.5rem 0;padding-left:.3rem}
 /* la cimaise : mur d'accrochage */
 .mur{background:var(--foret);color:#fff;margin:0 calc(50% - 50vw);padding:1.6rem 0 1.8rem}
 .mur .in{max-width:1080px;margin:auto;padding:0 1rem}.mur a{color:inherit}
@@ -144,9 +145,46 @@ const GUIDE = [
   ["Compléter sa fiche", ["Ajoute une image, puis remplis le cartel et la source. Les mentions manquantes s'affichent sous le cartel.", "Écris ensuite le lien avec ta problématique, ton analyse et ton ressenti. Tu peux t'arrêter et revenir quand tu veux."], "cartel", "Voir mes œuvres", "#/p/nature/oeuvres"],
   ["Tenir mon bilan", ["Dans « Bilan », coche les spectacles que tu as vus et note un moment précis, dès le lendemain si possible.", "Ajoute aussi tes expositions, tes films, tes voyages : ils nourrissent l'entretien."], "bilan", "Ouvrir mon bilan", "#/bilan"],
   ["M'entraîner à l'oral", ["Dans « Oral », l'appli tire un portfolio au sort et lance le chronomètre. Fais glisser les images avec le doigt.", "Le jury te pose ensuite des questions, puis tu te situes sur la grille du bac."], "oral", "Ouvrir l'oral", "#/oral"],
+  ["M'entraîner avec une IA", ["Dans « Oral », l'appli prépare un prompt avec ta problématique et tes œuvres. Tu le copies, tu le colles dans ton IA, et elle joue le jury.", "Tu peux y joindre ton diaporama Canva avec tes notes. C'est facultatif, et l'IA peut se tromper : vérifie ce qu'elle affirme."], "ia", "Préparer un prompt", "#/ia"],
   ["Sauvegarder mon travail", ["Touche « Sauvegarde » en haut de l'écran, puis « Télécharger ma sauvegarde ». Tu obtiens un fichier dont le nom se termine par .json.", "Fais-le à la fin de chaque séance. Ce fichier contient tout : textes, images, bilan et oraux."], "sauver", "", "sauvegarde"],
   ["Reprendre sur un autre appareil", ["1. Envoie-toi le fichier .json, par l'ENT, par courriel ou sur une clé USB.", "2. Sur l'autre appareil, enregistre ce fichier, puis ouvre l'appli.", "3. Touche « Sauvegarde », « Charger une sauvegarde », et choisis le fichier.", "Le fichier chargé remplace ce qui se trouve sur l'appareil. Les deux appareils ne se mettent pas à jour tout seuls : repars toujours de ta dernière sauvegarde."], "charger", "", "sauvegarde"],
   ["Préparer le dossier du bac", ["Dans « Dossier », l'appli vérifie tes deux portfolios et te signale ce qui manque.", "Tu peux y imprimer les planches avec cartels et sources, ainsi que tes fiches de révision."], "dossier", "Ouvrir mon dossier", "#/verif"]
+];
+
+// Prompts de la page « S'entraîner avec une IA ». pdf : "non" (facultatif) ou "oui" (indispensable)
+const PROMPTS = [
+  { id: "jury", nom: "Le jury m'interroge", aide: "Des questions une par une, avec des relances, puis un bilan.", pdf: "non", texte: `Tu joues le jury de l'oral de spécialité histoire des arts au baccalauréat. Mène l'entretien avec moi.
+- Vouvoie-moi. Pose UNE seule question à la fois et attends ma réponse avant de continuer.
+- Pose huit questions en tout : ma problématique, le choix et l'ordre des œuvres, l'analyse précise d'une œuvre, le contexte, les liens entre les œuvres, mon expérience personnelle, une ouverture.
+- Appuie-toi sur ce que j'ai écrit. Quand ma réponse est vague ou incomplète, relance-moi une fois avant de passer à la suite.
+- Ne donne jamais la réponse à ma place pendant l'entretien.
+- Après la huitième réponse, fais le bilan demandé plus bas.
+Commence directement par ta première question.` },
+  { id: "contre", nom: "Le jury me contredit", aide: "L'IA cherche les points faibles et te pousse à nuancer.", pdf: "non", texte: `Tu joues un membre du jury exigeant mais bienveillant, à l'oral de spécialité histoire des arts du baccalauréat.
+- Repère les trois points les plus fragiles de ma démonstration : une œuvre qui répond mal à la problématique, un lien forcé, une généralité, un oubli important.
+- Vouvoie-moi. Présente UNE seule objection à la fois, en deux phrases au plus, et attends ma réponse.
+- Réagis à ce que je dis : si je nuance bien, reconnais-le ; si j'esquive, insiste une fois.
+- Appuie tes objections sur les œuvres elles-mêmes. N'invente pas de défaut pour le plaisir de contredire.
+- Après la troisième objection, fais le bilan demandé plus bas.
+Commence directement par ta première objection.` },
+  { id: "regard", nom: "Un regard sur mon portfolio", aide: "Cohérence, ordre des œuvres, équilibre de la sélection.", pdf: "non", texte: `Aide-moi à prendre du recul sur mon portfolio d'histoire des arts pour le baccalauréat. Sois précis et cite mes propres mots.
+1. Dis en une phrase ce que tu comprends de ma démonstration. Je verrai si c'est bien ce que je veux dire.
+2. Pour chaque œuvre, dis si son lien avec la problématique est clair, fragile ou absent, et pourquoi.
+3. Dis si l'ordre des œuvres construit un raisonnement ou seulement une liste.
+4. Signale ce qui manque ou se répète.
+5. Termine par trois questions que je dois me poser pour progresser, de la plus importante à la moins importante.
+Ne réécris pas mes textes et ne propose pas de problématique toute faite.` },
+  { id: "diapo", nom: "Relire mon diaporama et mes notes", aide: "Diapositive par diapositive, avec la durée de ton exposé.", pdf: "oui", texte: `Relis le diaporama que je joins en PDF. Sous chaque diapositive se trouvent les notes de ce que je compte dire à l'oral.
+Commence par me dire combien de diapositives et combien de notes tu lis. Si tu ne vois pas de notes, dis-le et arrête-toi là : j'ai peut-être mal exporté le fichier.
+Ensuite, pour chaque diapositive :
+1. Ce qui fonctionne et ce qui gêne la lecture : image trop petite, texte superflu, cartel ou source absents.
+2. L'accord entre l'image, les notes et ma problématique.
+3. Ce que mes notes oublient de montrer dans l'œuvre. Pose-moi la question sans me donner la réponse.
+Puis, pour l'ensemble :
+4. Estime la durée de mon exposé, à raison d'environ 130 mots par minute, et dis où je suis trop long ou trop court pour tenir en 15 minutes au maximum.
+5. Repère les notes rédigées que je risque de réciter. Pour UNE seule d'entre elles, montre-moi comment la réduire à cinq mots-clés, pour que je fasse les autres moi-même.
+Certaines diapositives peuvent ne pas avoir encore de notes : signale-les sans les remplir à ma place.
+Rappel : le portfolio remis au jury ne doit contenir aucun commentaire écrit, seulement un titre bref, les œuvres, leur cartel et les sources. Signale toute phrase de commentaire visible sur une diapositive.` }
 ];
 
 const SUJETS = {
@@ -293,7 +331,7 @@ const IDS = Object.keys(SUJETS);
 
 /* ── Données ── */
 const pfVide = () => ({ titre: "", cons: "", prob: [], at: { obs: "", a: "", b: "", q: "" }, oe: [], ex: { accroche: "", oral: "", annonce: "", logique: "", reponse: "", ouverture: "" }, rep: {} });
-const vide = () => ({ v: 2, prenom: "", nom: "", duo: [], pf: { nature: pfVide(), paris: pfVide(), viollet: pfVide() }, bilan: { sp: {}, autres: [], marque: "", pratique: "", retiens: "", projet: "" }, seances: [], manuel: {}, passe: {}, maj: "", copie: "" });
+const vide = () => ({ v: 2, prenom: "", nom: "", duo: [], pf: { nature: pfVide(), paris: pfVide(), viollet: pfVide() }, bilan: { sp: {}, autres: [], marque: "", pratique: "", retiens: "", projet: "" }, seances: [], manuel: {}, passe: {}, iaNote: "", maj: "", copie: "" });
 const oeVide = (type, etape) => ({ id: uid(), type: type || "plastique", etape: etape || "", c: {}, src: "", img: "", oui: {}, fils: {}, obs: "", sens: "", ctx: "", lien: "", lienV: "", ress: "", cause: "", dlg: "", dlgT: "", ref: "", voc: [], trans: "" });
 let S = vide(), bloque = false, stock = true;
 
@@ -490,7 +528,7 @@ V.choix = () => { const t = IDS.map(suivi), last = i => S.seances.filter(s => s.
   return `<h1>Choisir mes deux portfolios</h1><p>Le jour de l'oral, tu tires au sort l'un des deux. Choisis ceux que tu peux défendre tous les deux. Tu peux changer d'avis jusqu'à la remise de la clé USB : le troisième reste ici.</p>
   <div class="tw"><table><thead><tr><th></th>${IDS.map(i => `<th>${SUJETS[i].nom}</th>`).join("")}</tr></thead><tbody>${t[0].map((l, k) => `<tr><td>${l[0].replace(/ \(.*/, "")}</td>${IDS.map((i, j) => `<td class="${t[j][k][1] ? "ok" : "ko"}">${t[j][k][1] ? "Oui" : "Non"}</td>`).join("")}</tr>`).join("")}<tr><td>Dernier oral</td>${IDS.map(i => `<td>${last(i) ? frDate(last(i).date) : "Aucun"}</td>`).join("")}</tr><tr><td><b>Je présente</b></td>${IDS.map(i => `<td><label class="ck" style="margin:0"><input type="checkbox" data-duo="${i}" ${S.duo.includes(i) ? "checked" : ""} aria-label="Présenter ${SUJETS[i].nom}"><span>${S.duo.includes(i) ? "Choisi" : "Choisir"}</span></label></td>`).join("")}</tr></tbody></table></div>
   <div class="l">${S.duo.length === 2 ? '<a class="b p" href="#/verif">Vérifier mon dossier</a>' : `<p>${S.duo.length ? "Choisis encore un portfolio." : "Coche deux portfolios."}</p>`}</div>`; };
-const MANUEL = [["m1", "Mes deux portfolios ne contiennent aucun commentaire écrit : seulement les œuvres, leur cartel et les sources."], ["m2", "Mes fichiers s'ouvrent avec un logiciel courant, sur un autre ordinateur que le mien."], ["m3", "Les sons et les vidéos se lancent sans connexion Internet."], ["m4", "La clé USB ne contient que mes deux portfolios, clairement nommés."], ["m5", "J'ai gardé une copie de la clé pour le jour de l'oral."], ["m6", "J'ai imprimé mes deux portfolios, avec les cartels et les sources."], ["m7", "J'ai joint le document de synthèse de la classe, signé par le professeur et tamponné par le lycée."]];
+const MANUEL = [["m1", "Mes deux portfolios ne contiennent aucun commentaire écrit : seulement les œuvres, leur cartel et les sources."], ["m8", "J'ai exporté ces fichiers sans les notes de Canva. La version avec notes ne sert qu'à m'entraîner."], ["m2", "Mes fichiers s'ouvrent avec un logiciel courant, sur un autre ordinateur que le mien."], ["m3", "Les sons et les vidéos se lancent sans connexion Internet."], ["m4", "La clé USB ne contient que mes deux portfolios, clairement nommés."], ["m5", "J'ai gardé une copie de la clé pour le jour de l'oral."], ["m6", "J'ai imprimé mes deux portfolios, avec les cartels et les sources."], ["m7", "J'ai joint le document de synthèse de la classe, signé par le professeur et tamponné par le lycée."]];
 V.verif = () => { const d = S.duo.length ? S.duo : IDS.filter(i => P(i).oe.length), nm = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]/g, ""), f = i => (nm(S.nom).toUpperCase() || "NOM") + "_" + (nm(S.prenom) || "Prenom") + "_" + SUJETS[i].fichier;
   return `<h1>Vérifier et imprimer</h1>${S.duo.length < 2 ? `<div class="conseil"><p>Tu n'as pas encore choisi tes deux portfolios. <a href="#/choix">Comparer et choisir</a></p></div>` : ""}
   ${d.map(i => `<section><h2>${SUJETS[i].nom}</h2>${suivi(i).map(l => `<p>${l[1] ? '<span class="ok">Fait.</span>' : '<span class="ko">À faire.</span>'} ${l[1] ? l[0] : `<a href="${l[2]}">${l[0]}</a>`}</p>`).join("")}<p class="note">Nom conseillé pour le fichier : <b>${f(i)}</b></p></section>`).join("")}
@@ -507,6 +545,7 @@ V.oral = () => {
   if (!T) { const pos = (S.duo.length === 2 ? S.duo : IDS).filter(i => P(i).oe.length);
     return `<h1>M'entraîner à l'oral</h1><p>Comme au bac : trente minutes, sans préparation et sans notes. Parle à voix haute, debout ou assis, devant quelqu'un si tu peux.</p>
     ${pos.length ? `<div class="l">${bt("tirer", pos.length > 1 ? "Tirer un portfolio au sort" : "Commencer avec « " + SUJETS[pos[0]].nom + " »", "p")}</div>${pos.length > 1 ? `<p class="note">Ou choisir : ${pos.map(i => bt("choisir", SUJETS[i].nom, "s", `data-i="${i}"`)).join(" ")}</p>` : ""}` : `<p>Accroche au moins une œuvre dans un portfolio pour commencer.</p><a class="b" href="#/p/nature/oeuvres">Voir mes œuvres</a>`}
+    <section class="sep"><h2>M'entraîner avec une IA</h2><p>L'appli prépare le prompt : l'IA joue le jury, te contredit, ou relit ton diaporama Canva et tes notes.</p><a class="b" href="#/ia">Préparer un prompt</a></section>
     <section class="sep"><h2>Réviser avec des cartes</h2><p>Elles sont fabriquées à partir de ce que tu as écrit : cartels, liens, vocabulaire.</p><a class="b" href="#/cartes">Ouvrir mes cartes</a></section>
     ${S.seances.length ? `<section class="sep"><h2>Mes oraux</h2>${[...S.seances].reverse().map(s => `<div class="vers"><p><b>${frDate(s.date)}, ${SUJETS[s.pid].nom}</b></p><p class="note">Exposé : ${mmss(+s.expo || 0)}</p>${GRILLE.map((g, k) => `<p>${g.nom} : <b>${NIVEAUX[s.niv[k]] || ""}</b></p>`).join("")}${s.travail ? `<p class="note">À travailler : ${esc(s.travail)}</p>` : ""}</div>`).join("")}</section>` : ""}`; }
   const p = P(T.pid), n = p.oe.length;
@@ -538,6 +577,50 @@ V.cartes = () => { C ??= { l: paquet(), dos: false, su: 0, tot: 0 }; C.tot ||= C
   if (!C.l.length) return `<h1>Mes cartes</h1><p>Tu as revu les ${C.tot} cartes.</p><div class="l">${bt("recartes", "Recommencer", "p")}<a class="b" href="#/oral">Retour à l'oral</a></div>`;
   const c = C.l[0]; return `<h1>Mes cartes</h1><p class="note">${C.su} sue${C.su > 1 ? "s" : ""} sur ${C.tot}. Une carte manquée revient plus tard.</p>${C.dos ? `<div class="carte" style="cursor:default">${c.v}</div><div class="l">${bt("su", "Je savais", "p")}${bt("revoir", "À revoir")}</div>` : `<button type="button" class="carte" data-a="retourner">${c.r}</button><div class="l">${bt("retourner", "Retourner la carte", "p")}</div>`}`; };
 
+/* ── S'entraîner avec une IA ── */
+let I = { pid: "", mode: "jury", pdf: false, ress: false };
+const ligne = (t, v) => v && String(v).trim() ? `${t} : ${String(v).trim().replace(/\s*\n\s*/g, " / ")}\n` : "";
+function dossierTexte(i, ress) {
+  const p = P(i); let t = `Sujet du programme : ${SUJETS[i].long}\n` + ligne("Titre du portfolio", p.titre) + (prob(i) ? ligne("Problématique", prob(i).texte) : "Problématique : pas encore formulée\n") + ligne("Étapes de l'exposé", p.ex.annonce) + ligne("Pourquoi cet ordre", p.ex.logique);
+  p.oe.forEach((o, k) => { const d = p.oe.find(x => x.id === o.dlg), suite = p.oe[k + 1];
+    t += `\nŒuvre ${k + 1}\n` + ligne("Cartel", ["auteur", "titre", "date", "tech", "dim", "lieu", "trace"].map(x => (o.c[x] || "").trim()).filter(Boolean).join(", ")) + ligne("Lien avec la problématique", o.lien) + ligne("Ce que je vois ou entends", o.obs) + ligne("Ce que cela produit", o.sens) + ligne("Contexte", o.ctx) + (ress ? ligne("Mon ressenti", [o.ress, o.cause].filter(x => x.trim()).join(" / ")) : "") + (d ? ligne(`Dialogue avec ${nomOe(d)}`, o.dlgT) : "") + ligne("Référence", o.ref) + (suite ? ligne(`Passage vers ${nomOe(suite)}`, o.trans) : ""); });
+  return t + (p.oe.length ? "\n" : "") + ligne("Ma réponse à la problématique", p.ex.reponse) + ligne("Ouverture", p.ex.ouverture);
+}
+function prompt() {
+  const m = PROMPTS.find(x => x.id === I.mode), avec = m.pdf === "oui" || I.pdf, bilan = ["jury", "contre"].includes(m.id);
+  return `${m.texte}
+
+RÈGLES
+- Je suis élève de Terminale. Écris en français, avec des phrases simples.
+- L'exposé dure 15 minutes au maximum, sans notes. L'entretien occupe le reste des 30 minutes.
+- N'écris jamais mon exposé ou mes réponses à ma place : aide-moi à trouver.
+- Si tu n'es pas sûr d'un fait (date, technique, lieu, citation), écris « à vérifier ». Si tu connais mal une œuvre, dis-le.
+- Distingue ce que j'ai écrit de ce que tu ajoutes.
+- Ne me demande aucune information personnelle.
+${avec && m.pdf !== "oui" ? "- Je joins mon diaporama en PDF : sous chaque diapositive se trouvent les notes de ce que je compte dire. Sers-t'en pour tes questions. Si tu ne vois pas de notes, dis-le-moi.\n" : ""}${bilan ? `
+BILAN ATTENDU À LA FIN
+Pour chacun des trois domaines, dis quel niveau correspond à mes réponses, avec un exemple tiré de ce que j'ai dit. Si nous échangeons par écrit, ne juge ni ma voix ni mon aisance : dis seulement si mes réponses sont structurées et nuancées. Ne donne pas de note sur 20. Termine par une seule priorité de travail.
+${GRILLE.map(g => `${g.nom}\n${g.n.map((x, k) => `  ${NIVEAUX[k]} : ${x}`).join("\n")}`).join("\n")}
+` : ""}
+MON PORTFOLIO
+${dossierTexte(I.pid, I.ress)}`.trim();
+}
+V.ia = () => {
+  const l = IDS.filter(i => P(i).oe.length); if (!l.length) return `<p class="ret"><a href="#/oral">Retour à l'oral</a></p><h1>M'entraîner avec une IA</h1><p>L'appli prépare le prompt à partir de ton portfolio. Accroche d'abord au moins une œuvre.</p><a class="b p" href="#/p/nature/oeuvres">Voir mes œuvres</a>`;
+  if (!l.includes(I.pid)) I.pid = l[0]; const m = PROMPTS.find(x => x.id === I.mode), avec = m.pdf === "oui" || I.pdf;
+  return `<p class="ret"><a href="#/oral">Retour à l'oral</a></p><h1>M'entraîner avec une IA</h1><p>L'appli prépare un prompt avec ton travail. Tu le colles dans l'IA que tu utilises déjà.</p>
+  <div class="conseil"><p><b>Avant de commencer</b></p><p>C'est facultatif : personne ne t'oblige à créer un compte. L'oral blanc de l'appli et un camarade font aussi très bien l'affaire.</p><p>Ne donne ni ton nom, ni celui de quelqu'un d'autre, ni rien de confidentiel.</p><p>Une IA se trompe parfois avec assurance. Vérifie chaque date et chaque fait dans ton cours ou sur le site d'un musée.</p></div>
+  ${l.length > 1 ? `<label for="iap">Portfolio</label><select id="iap" data-ia="pid">${l.map(i => `<option value="${i}" ${i === I.pid ? "selected" : ""}>${SUJETS[i].nom}</option>`).join("")}</select>` : ""}${I.pid !== "nature" ? `<p class="note">Vérifie que ton professeur est d'accord pour ce sujet.</p>` : ""}
+  <fieldset style="border:0;padding:0;margin:1.4rem 0 0"><legend class="lab" style="padding:0">Ce que je veux travailler</legend><div class="niv">${PROMPTS.map(x => `<label><input type="radio" name="iam" data-ia="mode" value="${x.id}" ${x.id === I.mode ? "checked" : ""}><b>${x.nom}</b>${x.aide}${x.pdf === "oui" ? " Avec ton PDF Canva." : ""}</label>`).join("")}</div></fieldset>
+  ${m.pdf === "oui" ? "" : `<label class="ck" style="margin-top:1rem"><input type="checkbox" data-ia="pdf" ${I.pdf ? "checked" : ""}><span>Je joins aussi mon diaporama Canva avec mes notes</span></label>`}
+  <label class="ck"><input type="checkbox" data-ia="ress" ${I.ress ? "checked" : ""}><span>J'ajoute mes ressentis personnels au prompt</span></label>
+  ${avec ? `<section class="sep"><h2>1. Exporter mon diaporama avec mes notes</h2><ol class="pas"><li>Dans Canva, touche <b>Partager</b>, puis <b>Télécharger</b>.</li><li>Type de fichier : <b>PDF</b>, préréglage <b>Numérique</b>.</li><li>Ouvre <b>Paramètres avancés</b>, tout en bas, et coche l'option qui <b>inclut les notes</b>. Elle est cachée tant que tu n'ouvres pas ce menu.</li><li>Dans <b>Sélectionner les pages</b>, laisse de côté une diapositive qui porte ton nom.</li><li>Touche <b>Télécharger</b>, puis ouvre le fichier : tes notes doivent apparaître sous les diapositives.</li></ol><div class="alerte"><p>Ce fichier ne sert qu'à t'entraîner. Pour la clé USB du bac, exporte <b>sans</b> les notes : le portfolio n'admet aucun commentaire écrit.</p></div></section>` : ""}
+  <section class="sep"><h2>${avec ? "2. " : ""}Copier le prompt</h2><label for="iat">Relis-le avant de le copier. Tu peux enlever ce que tu ne veux pas transmettre.</label><textarea id="iat" spellcheck="false">${esc(prompt())}</textarea><div class="l">${bt("copier", "Copier le prompt", "p")}${matchMedia("(pointer:coarse)").matches && navigator.share ? bt("envoyerprompt", "Partager vers mon IA") : ""}</div><p id="iaok" role="status" class="ok"></p>
+  ${avec ? `<p><b>3.</b> Colle le prompt dans ton IA, joins le PDF au même message, puis envoie.</p>` : `<p>Colle-le dans ton IA et envoie. Si elle a un mode vocal, réponds à voix haute : c'est un oral.</p>`}</section>
+  <section class="sep"><h2>Après l'échange</h2>${zone("iaNote", "Ce que je garde, et ce que je dois vérifier", { ph: "Une question qui m'a bloqué, un fait à contrôler…" })}<p class="note">Cette note reste dans l'appli, avec ta sauvegarde.</p></section>`;
+};
+async function copier() { const t = $("#iat"), ok = $("#iaok"); let bon = false; try { await navigator.clipboard.writeText(t.value); bon = true; } catch (e) { t.focus(); t.select(); try { bon = document.execCommand("copy"); } catch (x) {} } ok.className = bon ? "ok" : "ko"; ok.textContent = fr(bon ? "Prompt copié. Colle-le maintenant dans ton IA." : "La copie automatique est bloquée. Le texte est sélectionné : copie-le à la main."); }
+
 /* ── Guide et sauvegarde ── */
 const faux = (t, c = "") => `<span class="b ${c}">${t}</span>`;
 const VUES = {
@@ -548,6 +631,7 @@ const VUES = {
   bilan: () => `<p><b><em>Fondre</em></b><br>Cie Infini Dehors. Marionnettes</p><p class="ck"><i class="cc"></i><span>J'ai vu ce spectacle</span></p>`,
   oral: () => `<div class="scene m"><span class="chr">14:32</span><p>« Pourquoi avoir présenté vos œuvres dans cet ordre ? »</p></div>`,
   sauver: () => faux("Sauvegarde", "o") + faux("Télécharger ma sauvegarde", "p") + `<p class="fic">Portfolio_HDA_Lea.json</p>`,
+  ia: () => `<p class="note">Tu joues le jury de l'oral…</p>${faux("Copier le prompt", "p")}`,
   charger: () => faux("Sauvegarde", "o") + faux("Charger une sauvegarde"),
   dossier: () => `<p><span class="ok">Fait.</span> Cartels complets</p><p><span class="ko">À faire.</span> Titre bref</p>${faux("Imprimer les planches", "p")}`
 };
@@ -593,7 +677,7 @@ const trouver = id => { for (const i of IDS) { const o = P(i).oe.find(x => x.id 
 
 /* ── Actions ── */
 const A = {
-  exporter, importer: () => choisirFichier("", importer), partager, sauvegarde, fermer, guide: () => guide(0), etape: b => guide(+b.dataset.k),
+  exporter, importer: () => choisirFichier("", importer), partager, sauvegarde, fermer, copier, envoyerprompt: () => navigator.share({ text: $("#iat").value }).catch(() => {}), guide: () => guide(0), etape: b => guide(+b.dataset.k),
   async effacer() { if (await demander("Effacer ton travail de cet appareil ?", "Cette action est définitive. Vérifie d'abord que tu as téléchargé ta sauvegarde.", "Effacer", true)) { S = vide(); T = C = null; await garder(); aller("#/"); } },
   evoluer() { const f = $("#fprob"); f.hidden = false; f.dataset.mode = "neuf"; $("#blocr").hidden = $("#blocd").hidden = false; $("#np").focus(); },
   corriger() { const f = $("#fprob"); f.hidden = false; f.dataset.mode = "corr"; $("#blocr").hidden = $("#blocd").hidden = true; $("#np").focus(); },
@@ -629,7 +713,7 @@ function rendre(garde) {
   const r = location.hash.replace(/^#\/?/, "").split("/"), y = scrollY; let h, cle = location.hash || "#/";
   if (r[0] === "p" && IDS.includes(r[1])) { h = ["prob", "oeuvres", "ajout", "expose", "entretien"].includes(r[2]) ? V[r[2]](r[1], r[3]) : V.prob(r[1]); cle = "#/portfolios"; }
   else if (r[0] === "o" && IDS.includes(r[1])) { h = V.oeuvre(r[1], r[2]); cle = "#/portfolios"; }
-  else if (["portfolios", "bilan", "choix", "verif", "oral", "cartes"].includes(r[0])) { h = V[r[0]](); if (r[0] === "cartes") cle = "#/oral"; if (r[0] === "choix") cle = "#/portfolios"; } else { h = V.accueil(); cle = "#/"; }
+  else if (["portfolios", "bilan", "choix", "verif", "oral", "cartes", "ia"].includes(r[0])) { h = V[r[0]](); if (["cartes", "ia"].includes(r[0])) cle = "#/oral"; if (r[0] === "choix") cle = "#/portfolios"; } else { h = V.accueil(); cle = "#/"; }
   const m = $("main"), ouverts = garde ? $$("details", m).map(x => [$("summary", x).textContent, x.open]) : []; m.innerHTML = h; document.body.classList.toggle("jeu", r[0] === "oral" && !!T && T.ph !== "grille"); typo(m); $("nav.princ>div").innerHTML = MENU.map(x => `<a href="${x[0]}" ${x[0] === cle ? 'aria-current="page"' : ""}>${ico(x[2])}<span>${x[1]}</span></a>`).join("") + `<button type="button" data-a="guide">${ico("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8v.1")}<span>Guide</span></button>`; typo($("nav.princ")); for (const [t, o] of ouverts) { const d = $$("details", m).find(x => $("summary", x).textContent === t); if (d) d.open = o; } const sc = $(".sous [aria-current]"); if (sc) sc.parentNode.scrollLeft = sc.offsetLeft - 80;
   scrollTo({ top: garde ? y : 0, behavior: "instant" }); if (T && (T.ph === "expose" || T.ph === "entretien") && r[0] === "oral") battre(); etat();
 }
@@ -647,6 +731,7 @@ document.addEventListener("change", e => {
   const t = e.target; if (t.dataset.r) { rendre(1); }
   if (t.id === "ae") { $("#vues").innerHTML = vues(ETAPES.find(x => x.id === t.value)); typo($("#vues")); }
   if (t.dataset.voc) { const o = P(t.dataset.i).oe[t.dataset.k], v = t.dataset.voc; o.voc = t.checked ? [...new Set([...o.voc, v])] : o.voc.filter(x => x !== v); C = null; change(); }
+  if (t.dataset.ia) { I[t.dataset.ia] = t.type === "checkbox" ? t.checked : t.value; const a = t.dataset.ia, v = t.value; rendre(1); $(`[data-ia="${a}"]${t.type === "radio" ? `[value="${v}"]` : ""}`)?.focus({ preventScroll: true }); }
   if (t.dataset.duo) { const i = t.dataset.duo; if (!t.checked) S.duo = S.duo.filter(x => x !== i); else if (S.duo.length < 2) S.duo.push(i); else toast("Deux portfolios au maximum : décoche d'abord l'un des deux."); change(); rendre(1); }
 });
 document.addEventListener("submit", e => {
